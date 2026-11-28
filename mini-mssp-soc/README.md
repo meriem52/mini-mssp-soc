@@ -71,3 +71,6 @@ Run simulations only in the isolated lab network. Do not expose Wazuh to the Int
 
 ## License
 MIT
+
+> **Note:** files in eports/, metrics/ and dashboards/ were generated from the bundled sample alerts (demo data). Real measurements will replace them after running the live scenarios.
+
