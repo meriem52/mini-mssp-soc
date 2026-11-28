@@ -1,0 +1,13 @@
+# FICTIONAL client. No real company data.
+id: client-b
+name: "Studio Vision (fictional audiovisual company)"
+sector: media
+criticality: medium
+agent_prefixes: ["cb-"]
+critical_assets: ["cb-web01", "cb-nas01"]
+business_hours: "Mon-Fri 09:00-19:00 (Europe/Paris)"
+sla_response_minutes: {1: 480, 2: 240, 3: 90, 4: 30}
+contacts:
+  - role: CTO
+    name: "Fictional Contact B"
+    email: "cto@studio-vision.example"

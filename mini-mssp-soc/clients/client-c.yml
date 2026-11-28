@@ -1,0 +1,13 @@
+# FICTIONAL client. No real company data.
+id: client-c
+name: "CloudPME (fictional SME, Microsoft 365 + AWS)"
+sector: services
+criticality: medium
+agent_prefixes: ["cc-"]
+critical_assets: ["cc-fileserver"]
+business_hours: "Mon-Fri 08:30-18:00 (Europe/Paris)"
+sla_response_minutes: {1: 480, 2: 240, 3: 120, 4: 30}
+contacts:
+  - role: Office manager
+    name: "Fictional Contact C"
+    email: "contact@cloudpme.example"

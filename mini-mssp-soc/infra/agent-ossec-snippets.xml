@@ -1,0 +1,18 @@
+<!-- Add inside <ossec_config> of the agent's ossec.conf -->
+
+<!-- Windows agents: send Sysmon events to Wazuh -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+
+<!-- File integrity monitoring on a decoy folder (ransomware simulation, scenario S06) -->
+<syscheck>
+  <directories realtime="yes" check_all="yes">C:\decoy-files</directories>
+</syscheck>
+
+<!-- Linux web server agents: web access log -->
+<localfile>
+  <log_format>apache</log_format>
+  <location>/var/log/nginx/access.log</location>
+</localfile>

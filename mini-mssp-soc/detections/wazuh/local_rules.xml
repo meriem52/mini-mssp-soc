@@ -1,0 +1,57 @@
+<!-- Custom Wazuh rules for the mini-MSSP lab. Copy to /var/ossec/etc/rules/local_rules.xml
+     on the Wazuh manager, then validate EVERY rule with /var/ossec/bin/wazuh-logtest
+     before relying on it (field names and parent rule IDs depend on the Wazuh version),
+     then restart: systemctl restart wazuh-manager. -->
+<group name="mssp,">
+
+  <!-- S01: PowerShell encoded command (Sysmon event 1) -->
+  <rule id="100100" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(enc|encodedcommand|ec)\s</field>
+    <description>PowerShell encoded command detected</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+
+  <!-- Certutil used as a downloader -->
+  <rule id="100101" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)certutil\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)urlcache</field>
+    <description>Certutil used to download a file</description>
+    <mitre><id>T1105</id></mitre>
+  </rule>
+
+  <!-- S02: many Windows logon failures from one source (60122 = logon failure, bad password) -->
+  <rule id="100103" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Multiple Windows logon failures from same source (possible RDP brute force)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <!-- S04: SSH success after repeated failures (5760 = sshd auth failed, 5715 = sshd auth success) -->
+  <rule id="100104" level="13" frequency="6" timeframe="300">
+    <if_matched_sid>5760</if_matched_sid>
+    <if_sid>5715</if_sid>
+    <same_source_ip />
+    <description>SSH login success after repeated failures from same source</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+  <!-- S03: PHP file requested from an uploads directory (web access log, parent 31100) -->
+  <rule id="100105" level="12">
+    <if_sid>31100</if_sid>
+    <url type="pcre2">(?i)/uploads?/.*\.php</url>
+    <description>PHP file requested from uploads directory (possible web shell)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+
+  <!-- S06 / ransomware simulation: many files created with the .locked extension (FIM, 554 = file added) -->
+  <rule id="100107" level="13" frequency="20" timeframe="60">
+    <if_matched_sid>554</if_matched_sid>
+    <field name="file" type="pcre2">\.locked$</field>
+    <description>Mass file creation with .locked extension (ransomware simulation)</description>
+    <mitre><id>T1486</id></mitre>
+  </rule>
+
+</group>

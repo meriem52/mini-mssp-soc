@@ -1,0 +1,14 @@
+# FICTIONAL client. No real company data.
+id: client-a
+name: "Distri+ (fictional retail chain)"
+sector: retail
+criticality: high
+agent_prefixes: ["ca-"]
+critical_assets: ["ca-dc01", "ca-pos01"]
+business_hours: "Mon-Sat 07:00-21:00 (Europe/Paris)"
+# max minutes allowed to start handling a case, by severity (1 low ... 4 critical)
+sla_response_minutes: {1: 480, 2: 240, 3: 60, 4: 15}
+contacts:
+  - role: IT manager
+    name: "Fictional Contact A"
+    email: "it@distri-plus.example"
