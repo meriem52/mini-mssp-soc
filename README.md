@@ -6,7 +6,6 @@ client-specific severity and SLAs. KPIs (MTTD, MTTR, false positives, SLA breach
 incident reports and a dashboard are generated from the case store.
 
 > Status: **in progress** (see `docs/roadmap.md`). All clients and contacts are fictional.
-> Replace `YOUR NAME` in `LICENSE`.
 
 ## What is in the repo
 | Part | Description |
